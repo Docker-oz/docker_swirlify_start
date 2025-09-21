@@ -1,49 +1,44 @@
-# History files
+# --- History and Session Files ---
+# Ignora archivos de sesión y de historial específicos del usuario.
 .Rhistory
 .Rapp.history
-
-# Session Data files
 .RData
 .RDataTmp
-
-# User-specific files
 .Ruserdata
+.Renviron
 
-# Example code in package build process
+# --- RStudio Files ---
+# Ignora los archivos de configuración de RStudio específicos del usuario.
+.Rproj.user/
+rsconnect/
+
+# --- Build and Check Artifacts ---
+# Ignora los productos de la compilación y verificación de paquetes de R.
+*.tar.gz
+/*.Rcheck/
 *-Ex.R
 
-# Output files from R CMD build
-/*.tar.gz
-
-# Output files from R CMD check
-/*.Rcheck/
-
-# RStudio files
-.Rproj.user/
-
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
-
-# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
-.httr-oauth
-
-# knitr and R markdown default cache directories
+# --- Knitr and R Markdown Cache ---
+# Ignora los directorios de caché generados.
 *_cache/
 /cache/
-
-# Temporary files created by R markdown
 *.utf8.md
 *.knit.md
 
-# R Environment Variables
-.Renviron
+# --- Vignettes ---
+# Ignora las viñetas generadas, solo se versiona el código fuente.
+vignettes/*.html
+vignettes/*.pdf
 
-# pkgdown site
-docs/
+# --- OAuth Tokens ---
+# Ignora tokens de autenticación sensibles.
+.httr-oauth
 
-# translation temp files
+# --- Translation Temp Files ---
 po/*~
 
-# RStudio Connect folder
-rsconnect/
+# --- Swirlify Specific ---
+# ¡IMPORTANTE! Ignora los paquetes de cursos compilados y los archivos
+# temporales de swirlify. ¡Esto es crucial!
+*.swc
+.#*
