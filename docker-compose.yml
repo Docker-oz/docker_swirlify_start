@@ -1,11 +1,18 @@
 services:
   rstudio:
-    build: . # Construye la imagen usando el Dockerfile en el directorio actual
+    build: . 
     ports:
-      - "8787:8787" # Mapea el puerto del contenedor al host
+      - "8787:8787" 
     volumes:
-      - .:/home/rstudio/project # Monta el directorio actual del host al contenedor
+      # Montamos el volumen al directorio principal del usuario 'rstudio' para simplificar la persistencia.
+      - .:/home/rstudio 
+      
     environment:
-      PASSWORD: swirlify # <<--- CAMBIA ESTO por tu contraseña segura
-    container_name: swirlify_dev # Nombre amigable para el contenedor
-    restart: unless-stopped # Se reinicia si el Docker se detiene, a menos que lo pares explícitamente
+      # CRUCIAL: Usamos ${VARIABLE} para que Docker Compose lea el valor del archivo .env
+      PASSWORD: ${RSTUDIO_PASSWORD}
+      
+      # El usuario por defecto de la imagen Rocker es 'rstudio'
+      USER: rstudio 
+      
+    container_name: swirlify_dev
+    restart: unless-stopped

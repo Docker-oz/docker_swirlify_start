@@ -42,3 +42,6 @@ po/*~
 # temporales de swirlify. ¡Esto es crucial!
 *.swc
 .#*
+
+# Ignora el archivo de variables de entorno con credenciales
+.env
